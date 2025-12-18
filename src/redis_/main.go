@@ -8,9 +8,13 @@ import (
 
 func main() {
 	rdb := redis.NewClient(&redis.Options{
-		Addr:     "127.0.0.1:6379",
-		Password: "123456",
-		DB:       0,
+		Addr:         "127.0.0.1:6379",
+		Password:     "123456",
+		DB:           0,
+		PoolSize:     10,  // 连接池大小（最大连接数）
+		MinIdleConns: 5,   // 最小空闲连接数
+		MaxRetries:   3,   // 最大重试次数
+		IdleTimeout:  100, // 最大空闲时间
 	})
 	// 创建上下文
 	ctx := context.Background()
